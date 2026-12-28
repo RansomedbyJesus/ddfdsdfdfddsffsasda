@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Во всей целости: дух, душа и тело</title>
+<style>
+:root{
+  --bg:#0b0c10;
+  --surface:#13161f;
+  --card:#171b26;
+  --ink:#f4f6fa;
+  --mut:#9ea6b8;
+  --acc:#e53946;
+  --acc-hover:#ff4d5a;
+  --acc-soft:rgba(229,57,70,.14);
+  --on:#ffffff;
+  --gold:#f0bd5a;
+  --gold-soft:rgba(240,189,90,.12);
+  --line:#272c3d;
+  --z0:#2ecc71;
+  --z1:#f1c40f;
+  --z2:#e67e22;
+  --z3:#e53946;
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(229,57,70,.22) 0%, rgba(11,12,16,0) 70%),
+    linear-gradient(180deg, #07080b 0%, #11141d 100%);
+  color:#fff;
+  text-align:center;
+  padding:32px 16px 68px;
+  border-bottom:1px solid var(--line);
+}
+.brand-logo{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  max-width:100%;
+  margin:0 auto;
+}
+.brand-logo svg{
+  width:min(360px, 92vw);
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 8px 22px rgba(229,57,70,.22));
+}
+header small{
+  display:block;
+  margin-top:8px;
+  color:var(--mut);
+  font-size:13.5px;
+  letter-spacing:.4px;
+}
+main{
+  max-width:680px;
+  margin:-36px auto 0;
+  padding:0 14px 20px;
+}
+h1,h2,h3{
+  font-family:Georgia,"Times New Roman",serif;
+  line-height:1.28;
+  margin:.25em 0 .45em;
+  color:var(--ink);
+}
+h1{font-size:28px}
+h2{font-size:22px}
+h3{font-size:19px}
+p{margin:.45em 0 .85em}
+.box{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px 22px;
+  margin:0 0 16px;
+  box-shadow:var(--shadow);
+  animation:fadeSlide .38s cubic-bezier(.22,.61,.36,1) both;
+}
+.hero-box{
+  background:linear-gradient(155deg, rgba(229,57,70,.12) 0%, var(--card) 58%);
+  border:1px solid rgba(229,57,70,.55);
+  animation:heroReveal .55s cubic-bezier(.2,.7,.2,1) both;
+}
+.verse-box{
+  background:var(--surface);
+  border-left:4px solid var(--acc);
+  border-radius:12px;
+  padding:14px 16px;
+  margin:14px 0;
+  font-style:italic;
+}
+.verse-box cite{
+  display:block;
+  margin-top:6px;
+  font-style:normal;
+  font-weight:700;
+  color:var(--acc-hover);
+  font-size:14px;
+}
+.badge{
+  display:inline-block;
+  background:var(--acc-soft);
+  color:#ff7b85;
+  border:1px solid rgba(229,57,70,.45);
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.lvl-tag{
+  display:inline-block;
+  background:var(--surface);
+  color:var(--gold);
+  border:1px solid rgba(240,189,90,.35);
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+button{
+  font:inherit;
+  width:100%;
+  padding:13px 16px;
+  margin:6px 0;
+  border-radius:13px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  cursor:pointer;
+  text-align:left;
+  transition:transform .12s ease,border-color .18s ease,background-color .18s ease;
+}
+button:hover{border-color:var(--acc);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.go{
+  background:var(--acc);
+  border-color:var(--acc);
+  color:var(--on);
+  text-align:center;
+  font-weight:700;
+  margin-top:10px;
+}
+button.go:hover{background:var(--acc-hover);border-color:var(--acc-hover)}
+button.ghost{
+  background:transparent;
+  border-color:transparent;
+  color:var(--mut);
+  text-align:center;
+  font-size:14px;
+  padding:9px 12px;
+}
+button.ghost:hover{color:var(--ink);transform:none}
+button[aria-pressed=true]{
+  border:2px solid var(--acc);
+  background:var(--acc-soft);
+  font-weight:600;
+}
+.row-btns{display:flex;gap:10px;margin-top:10px}
+.row-btns button{margin:0;text-align:center}
+.prog-wrap{
+  height:9px;
+  background:var(--surface);
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.prog-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--acc),var(--gold));
+  border-radius:999px;
+  transition:width .35s cubic-bezier(.22,.61,.36,1);
+}
+.bar{height:10px;background:var(--surface);border-radius:999px;margin:6px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .65s ease}
+small{color:var(--mut);font-size:13.5px}
+a{color:#ff7b85}
+.rings{display:block;max-width:300px;width:100%;margin:10px auto 6px}
+.chk{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  margin:14px 0;
+  cursor:pointer;
+}
+.chk input{margin-top:4px;width:18px;height:18px;accent-color:var(--acc);cursor:pointer;flex:0 0 auto}
+.hidden-step{display:none}
+.reveal-step{display:block;animation:fadeSlide .5s ease both}
+.divider{height:1px;background:var(--line);margin:14px 0}
+footer{
+  max-width:680px;
+  margin:auto;
+  padding:14px 18px 40px;
+  font-size:13px;
+  color:var(--mut);
+  text-align:center;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes heroReveal{
+  0%{opacity:0;transform:scale(.97) translateY(14px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+@media (max-width:520px){
+  .box{padding:20px 16px;border-radius:16px}
+  h1{font-size:24px}
+}
+@media print{
+  button,.row-btns{display:none!important}
+  .hidden-step{display:block!important}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .box{box-shadow:none;break-inside:avoid;animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-logo" aria-label="Свет Правды">
+    <svg viewBox="0 0 540 130" role="img" aria-label="Логотип Свет Правды">
+      <text x="152" y="79" text-anchor="end" fill="#ffffff" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="40" font-weight="500" letter-spacing="3">СВЕТ</text>
+      <g fill="none" stroke="#e53946" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M270 16 C244 43 236 65 248 86 C256 99 266 104 270 106 C274 104 284 99 292 86 C304 65 296 43 270 16 Z"/>
+        <line x1="296" y1="88" x2="246" y2="118"/>
+        <line x1="302" y1="99" x2="262" y2="123"/>
+      </g>
+      <text x="328" y="79" text-anchor="start" fill="#ffffff" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="40" font-weight="500" letter-spacing="3">ПРАВДЫ</text>
+    </svg>
+  </div>
+  <small>Церковь «Свет Правды» · г. Уфа</small>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <p><b>Местная религиозная организация Церковь христиан веры евангельской «Свет Правды» г. Уфа</b><br>
+  ИНН 0276069779 · ОГРН 1030200000709<br>
+  450077, г. Уфа, ул. Кустарная, 17 · <a href="https://vk.ru/sp_church" target="_blank" rel="noopener">vk.ru/sp_church</a></p>
+</footer>
+
+<script>
+const S = [
+  {
+    lvl: 'Уровень 1 · Дух',
+    n: 'Духовное', s: 'Духовная',
+    q: [
+      'Молитва даётся мне с трудом, как ещё одна обязанность',
+      'Читая Писание, я остаюсь внутренне безучастным',
+      'Я служу из долга или страха подвести людей',
+      'Бог кажется мне далёким',
+      '*Я радуюсь общению с Богом',
+      'Мне хочется избегать собраний',
+      'Я чувствую, что отдаю другим то, чего у меня самого нет',
+      'Мне кажется, что Бог недоволен мной, когда я отдыхаю',
+      'Мне страшно признаться, что духовно мне трудно',
+      '*Я принимаю Божью благодать, не стараясь её заслужить'
+    ],
+    b: 'Пс. 41:6: сухость можно честно принести Богу. Мф. 11:28–30: сначала прийти ко Христу, потом нести иго.',
+    p: '10 минут в день без поручений: один псалом и честная молитва своими словами. Раз в неделю быть на собрании только участником.'
+  },
+  {
+    lvl: 'Уровень 3 · Тело',
+    n: 'Физическое', s: 'Физическая',
+    q: [
+      'Я просыпаюсь уставшим',
+      'Мой сон нарушен',
+      'К середине дня у меня кончаются силы',
+      'Напряжение отзывается болью в теле',
+      '*После отдыха я восстанавливаюсь',
+      'У меня не получается спокойно поесть',
+      'Чтобы держаться, мне нужны кофе или сладкое',
+      'Я стал болеть чаще обычного',
+      'Я работаю, хотя тело просит остановиться',
+      '*У меня есть силы на движение и прогулки'
+    ],
+    b: '3 Цар. 19:5–8: Илии сначала были даны сон и пища, и лишь затем путь.',
+    p: 'Постоянное время сна (7–9 часов), регулярная еда, 30 минут ходьбы. Пройти врача: усталость бывает от анемии, щитовидной железы и других болезней.'
+  },
+  {
+    lvl: 'Уровень 1 · Дух',
+    n: 'Моральное', s: 'Моральная',
+    q: [
+      'Я говорю и делаю то, с чем внутри не согласен',
+      'Я изображаю благополучие, которого нет',
+      'Люди стали раздражать меня как «очередные проблемы»',
+      'Я стал циничнее относиться к церкви или служению',
+      '*То, что я делаю, согласуется с моей совестью',
+      'Меня мучает вина за то, чего я не успел',
+      'Я вижу несправедливость и молчу',
+      'Я всё чаще думаю: «какая разница»',
+      'Мне стыдно за своё отношение к близким',
+      '*Я вижу смысл в своём труде'
+    ],
+    b: 'Пс. 31:3–5: молчание изнуряет, признание освобождает. 1 Ин. 1:9. Различайте настоящую вину и ложную.',
+    p: 'Запишите конфликт: чего от вас требуют, что говорит совесть. Обсудите с доверенным человеком один честный шаг.'
+  },
+  {
+    lvl: 'Уровень 2 · Душа',
+    n: 'Умственное', s: 'Умственная',
+    q: [
+      'Мне трудно сосредоточиться',
+      'Я забываю договорённости',
+      'Простые решения даются тяжело',
+      'Я перечитываю одно и то же, не понимая',
+      '*Я мыслю ясно',
+      'Голова не отключается от дел',
+      'Я откладываю задачи, требующие обдумывания',
+      'Новая информация вызывает перегруз',
+      'Я делаю ошибки, которых раньше не было',
+      '*Мне интересно узнавать новое'
+    ],
+    b: 'Исх. 18:17–23: Иофор увидел перегруз Моисея и предложил разделить решения. Флп. 4:8.',
+    p: 'Передайте 1–2 обязанности. Один список дел, одна задача за раз, вечер без рабочих сообщений.'
+  },
+  {
+    lvl: 'Уровень 2 · Душа',
+    n: 'Эмоциональное', s: 'Эмоциональная',
+    q: [
+      'Я чувствую опустошённость',
+      'Я срываюсь из-за мелочей',
+      'Чужая боль меня уже не трогает',
+      'Я испытываю тревожное напряжение',
+      '*Я способен искренне радоваться',
+      'Мне хочется, чтобы все оставили меня в покое',
+      'К вечеру не остаётся тепла для семьи',
+      'Мне хочется всё бросить',
+      'Я подавляю чувства, считая их недуховными',
+      '*Мне есть с кем быть собой'
+    ],
+    b: 'Ин. 11:35: Иисус плакал. Чувства не отменяют веру. Гал. 6:2: бремя можно разделить.',
+    p: 'Раз в день назовите чувство и где оно в теле. Раз в неделю встреча с человеком, которому от вас ничего не нужно.'
+  }
+];
+
+const M = [
+  'Мне трудно сказать «нет»',
+  'У меня нет полноценного дня покоя',
+  'Семья получает от меня остатки',
+  'Я работаю в отпуске',
+  'Мне некому исповедаться и рассказать о трудностях',
+  'Я считаю, что без меня всё развалится',
+  'Я боюсь осуждения, если сделаю паузу',
+  'Мои обязанности в служении не определены',
+  'Мне некому передать дело',
+  'Я чувствую себя одиноким в служении'
+];
+
+const CBI = [
+  'Как часто вы чувствуете усталость?',
+  'Как часто вы физически истощены?',
+  'Как часто вы эмоционально истощены?',
+  'Как часто вы думаете: «Я больше так не могу»?',
+  'Как часто вы чувствуете себя измотанным?',
+  'Как часто вы чувствуете слабость и склонность к болезням?'
+];
+
+const PHQ = [
+  'Мало интереса или удовольствия от дел',
+  'Подавленность или безнадёжность',
+  'Нервозность, тревога или сильное напряжение',
+  'Невозможность прекратить или контролировать беспокойство'
+];
+
+const PT = [
+  'Вам снились кошмары об этом или воспоминания приходили против вашей воли?',
+  'Вы изо всех сил старались не думать об этом или избегали напоминаний?',
+  'Вы были постоянно настороже или легко вздрагивали?',
+  'Вы чувствовали онемение или отстранённость от людей, дел, окружающего?',
+  'Вы чувствовали вину или не могли прекратить винить себя или других?'
+];
+
+const Z = [
+  ['Зелёная', 'Берегите ритм: еженедельный покой, сон, друзья. Повторите тест через 3 месяца.'],
+  ['Жёлтая', 'Две недели меняйте ритм: один полный день покоя, одна обязанность меньше, разговор с доверенным человеком.'],
+  ['Оранжевая', 'На месяц сократите нагрузку примерно на треть, встречайтесь с душепопечителем еженедельно, посетите врача.'],
+  ['Ресурсная пауза', 'Сейчас особенно важны бережный перерыв в нагрузке, поддержка душепопечителя и консультация врача. Это не провал веры, а забота о даре жизни.']
+];
+
+const F = ['ни разу', 'один раз', '2–3 раза', 'раз в неделю', 'несколько раз в неделю', 'почти каждый день', 'каждый день'];
+const YN = ['Нет', 'Да'];
+const CB = ['Никогда или почти никогда', 'Редко', 'Иногда', 'Часто', 'Всегда'];
+const PH = ['Совсем нет', 'Несколько дней', 'Больше половины дней', 'Почти каждый день'];
+
+const BIBLE_GUIDE = {
+  spirit: [
+    {
+      verse: '«Приидите ко Мне все труждающиеся и обременённые, и Я успокою вас»',
+      ref: 'Мф. 11:28',
+      hero: 'Псалмопевец Асаф (Пс. 72)',
+      story: 'Асаф переживал глубокий духовный кризис: ему казалось, что верность Богу напрасна, а внутреннее рвение иссякло. Он честно признал свою сухость и обиду перед Господом.',
+      how: 'Он перестал искать ответы в одиночку и пришёл в святилище Божье — просто побыть в Его присутствии без суеты и ожиданий.',
+      howVerse: '«Доколе не вошёл я во святилище Божие и не уразумел конца их… А мне благо приближаться к Богу!»',
+      howRef: 'Пс. 72:17, 28'
+    },
+    {
+      verse: '«Близок Господь к сокрушённым сердцем и смиренных духом спасёт»',
+      ref: 'Пс. 33:19',
+      hero: 'Иоанн Креститель (Лк. 7)',
+      story: 'Находясь в темнице, великий пророк засомневался в самом главном: «Ты ли Тот, Который должен прийти, или ожидать нам другого?» Даже сильная вера переживает моменты тишины.',
+      how: 'Он не скрыл свои сомнения, а прямо принёс их ко Христу через учеников — и получил спокойное, ободряющее подтверждение.',
+      howVerse: '«И сказал им Иисус в ответ: пойдите, скажите Иоанну, что вы видели и слышали…»',
+      howRef: 'Лк. 7:22'
+    }
+  ],
+  moral: [
+    {
+      verse: '«Если исповедуем грехи наши, то Он, будучи верен и праведен, простит нам грехи наши и очистит нас от всякой неправды»',
+      ref: '1 Ин. 1:9',
+      hero: 'Апостол Пётр (Ин. 21)',
+      story: 'После отречения Пётр переживал тяжелейшее чувство вины и стыда. Ему казалось, что он больше не достоин ни доверия, ни служения.',
+      how: 'Иисус Сам встретил его у моря, не упрекая, а трижды задав вопрос о любви — восстановив его достоинство и призвание.',
+      howVerse: '«Симон Ионин! любишь ли ты Меня?… Паси овец Моих»',
+      howRef: 'Ин. 21:15–17'
+    },
+    {
+      verse: '«Итак нет ныне никакого осуждения тем, которые во Христе Иисусе»',
+      ref: 'Рим. 8:1',
+      hero: 'Царь Давид (Пс. 31 / Пс. 50)',
+      story: 'Когда Давид пытался молчать о своей ошибке, внутренний конфликт буквально лишал его сил и мира: «обветшали кости мои от вседневного стенания моего».',
+      how: 'Свобода пришла в тот момент, когда он перестал скрывать и открыто покаялся перед Богом.',
+      howVerse: '«Но я открыл Тебе грех мой и не скрыл беззакония моего… и Ты снял с меня вину греха моего»',
+      howRef: 'Пс. 31:5'
+    }
+  ],
+  mind: [
+    {
+      verse: '«Не заботьтесь ни о чём, но всегда в молитве и прошении с благодарением открывайте свои желания пред Богом, и мир Божий… соблюдёт сердца ваши и помышления ваши»',
+      ref: 'Флп. 4:6–7',
+      hero: 'Пророк Моисей (Исх. 18)',
+      story: 'Моисей пытался в одиночку решать все вопросы целого народа с утра до вечера. Он истощил разум и силы, не замечая, что так нельзя нести ответственность.',
+      how: 'Он прислушался к мудрому совету Иофора и разделил нагрузку с надёжными помощниками, сохранив ясность ума.',
+      howVerse: '«Не хорошо ты делаешь: ты измучишь и себя и народ сей… пусть они судят народ во всякое время»',
+      howRef: 'Исх. 18:17–18, 22'
+    },
+    {
+      verse: '«Твёрдого духом Ты хранишь в совершенном мире, ибо на Тебя уповает он»',
+      ref: 'Ис. 26:3',
+      hero: 'Марфа из Вифании (Лк. 10)',
+      story: 'Марфа «заботилась о большом угощении» и была перегружена мыслями о делах, отчего в душе выросли раздражение и тревога.',
+      how: 'Иисус мягко остановил её суету и напомнил, что не все задачи одинаково срочны — важнее сначала восстановить мир внутри.',
+      howVerse: '«Марфа! Марфа! ты заботишься и суетишься о многом, а одно только нужно»',
+      howRef: 'Лк. 10:41–42'
+    }
+  ],
+  emotion: [
+    {
+      verse: '«Что унываешь ты, душа моя, и что смущаешься? Уповай на Бога»',
+      ref: 'Пс. 41:6',
+      hero: 'Царь Давид (Пс. 41–42)',
+      story: 'Давид открыто переживал глубокую печаль, страх и ощущение одиночества. Он не стыдился своих слёз и честно выговаривал Богу всё, что болело в душе.',
+      how: 'Через честную молитву и воспоминание о Божьей верности в прошлом к нему возвращались надежда и внутренняя опора.',
+      howVerse: '«Днём явит Господь милость Свою, и ночью песнь Ему у меня, молитва к Богу жизни моей»',
+      howRef: 'Пс. 41:9'
+    },
+    {
+      verse: '«Всякую заботу вашу возложите на Него, ибо Он печётся о вас»',
+      ref: '1 Пет. 5:7',
+      hero: 'Пророк Иеремия (Плач 3)',
+      story: 'Иеремию называли «плачущим пророком» — он переживал тяжелейшее эмоциональное выгорание и утрату надежды: «погибла сила моя и надежда моя на Господа».',
+      how: 'Он нашёл точку опоры в том, что Божья милость обновляется каждое утро — даже посреди глубокой боли.',
+      howVerse: '«Вот что я отвечаю сердцу моему и потому уповаю: по милости Господа мы не исчезли… она обновляется каждое утро»',
+      howRef: 'Плач 3:21–23'
+    }
+  ],
+  body: [
+    {
+      verse: '«Он даёт утомлённому силу, и изнемогшему дарует крепость»',
+      ref: 'Ис. 40:29',
+      hero: 'Пророк Илия (3 Цар. 19)',
+      story: 'После огромного напряжения и победы Илия дошёл до полного физического и душевного истощения — он лёг под можжевеловым кустом и просил, чтобы всё закончилось.',
+      how: 'Бог не стал читать ему нотации: Он сначала дал Илии выспаться и поесть горячей пищи, и лишь когда тело восстановилось, заговорил о дальнейшем пути.',
+      howVerse: '«Встань, ешь, ибо дальняя дорога пред тобою. И встал он, поел и напился, и, подкрепившись тою пищею, шёл…»',
+      howRef: '3 Цар. 19:7–8'
+    },
+    {
+      verse: '«Напрасно вы рано встаёте, поздно просиживаете, едите хлеб печали, тогда как возлюбленному Своему Он даёт сон»',
+      ref: 'Пс. 126:2',
+      hero: 'Апостолы после служения (Мк. 6)',
+      story: 'Ученики трудились так напряжённо, что им «даже некогда было есть». Их силы стремительно таяли.',
+      how: 'Сам Иисус увёл их в уединённое место отдохнуть — показав, что отдых и забота о теле являются частью Божьего замысла.',
+      howVerse: '«Пойдите вы одни в пустынное место и отдохните немного»',
+      howRef: 'Мк. 6:31'
+    }
+  ],
+  ok: [
+    {
+      verse: '«Ваш дух и душа и тело во всей целости да сохранится без порока»',
+      ref: '1 Фес. 5:23',
+      hero: 'Иов (Иов 42)',
+      story: 'Пройдя через тяжелейшие потери и поиск смыслов, Иов не сломался и не потерял целостность. Он сохранил честный диалог с Богом.',
+      how: 'Господь восстановил его жизнь и мир в сердце, показав, что верность и забота о себе и близких приносят добрый плод.',
+      howVerse: '«И благословил Бог последние дни Иова более, нежели прежние»',
+      howRef: 'Иов 42:12'
+    },
+    {
+      verse: '«Господь — Пастырь мой; я ни в чём не буду нуждаться: Он покоит меня на злачных пажитях»',
+      ref: 'Пс. 22:1–2',
+      hero: 'Иосиф (Быт. 41–50)',
+      story: 'Иосиф умел проходить и через трудные сезоны, и через благополучные, сохраняя трезвый ум, чистую совесть и заботу о людях.',
+      how: 'Он оставался благодарен Богу в каждом периоде жизни и вовремя выстраивал здоровый ритм труда и запаса сил.',
+      howVerse: '«Благословение Господа — оно обогащает и печали с собою не приносит»',
+      howRef: 'Притч. 10:22'
+    }
+  ]
+};
+
+const app = document.getElementById('app');
+const KEY = 'celost-v3';
+const SEEN_KEY = 'celost-seen-bible-v3';
+
+let st = { a: {}, i: 0, m: false };
+let Q = [];
+let sum = '', lead = '';
+
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const btn = (t, f, c = '') => `<button class="${c}" onclick="${f}">${t}</button>`;
+const show = h => { app.innerHTML = h; scrollTo({ top: 0, behavior: 'smooth' }); };
+
+function home() {
+  const d = load(KEY);
+  show(`
+    <div class="box">
+      <span class="badge">3 уровня диагностики</span>
+      <h1>Во всей целости</h1>
+      <p>Интерактивная диагностика внутреннего состояния человека на трёх уровнях: <b>дух, душа и тело</b>.</p>
+      <div class="verse-box">
+        «…ваш дух и душа и тело во всей целости да сохранится»
+        <cite>1 Фес. 5:23</cite>
+      </div>
+      <p><b>1. Духовное состояние</b> — вера, отношения с Богом, внутренние барьеры и совесть.<br>
+         <b>2. Психологический анализ</b> — ясность ума, эмоциональный фон и внутренние конфликты.<br>
+         <b>3. Телесная диагностика</b> — психосоматика, сон и физический ресурс.</p>
+      <p><small>Около 12–15 минут. Отвечайте честно: правильных ответов нет. Все данные хранятся только в вашем браузере.</small></p>
+      <label class="chk">
+        <input type="checkbox" id="m" ${d && d.m ? 'checked' : ''}>
+        <span>Я несу служение (служитель или волонтёр) — добавить вопросы о нагрузке</span>
+      </label>
+      ${btn('Начать диагностику', 'start()', 'go')}
+      ${d && d.i && !d.saved ? btn('Продолжить начатый тест', 'resume()') : ''}
+      ${btn('Удалить мои данные с этого устройства', 'wipe()', 'ghost')}
+    </div>
+  `);
+}
+
+function wipe() {
+  try {
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(KEY + 'h');
+    localStorage.removeItem(SEEN_KEY);
+  } catch (e) {}
+  alert('Данные удалены');
+  home();
+}
+
+function build() {
+  Q = [];
+  const add = (id, t, o, h, lvl, x = {}) => Q.push({ id, t, o, h, lvl, ...x });
+
+  S[0].q.forEach((t, j) => add('s0_' + j, t.replace('*', ''), F, 'За последний месяц', 'Уровень 1 · Дух'));
+  S[2].q.forEach((t, j) => add('s2_' + j, t.replace('*', ''), F, 'За последний месяц', 'Уровень 1 · Дух'));
+  if (st.m) M.forEach((t, j) => add('m' + j, t, F, 'О служении', 'Уровень 1 · Дух'));
+
+  S[3].q.forEach((t, j) => add('s3_' + j, t.replace('*', ''), F, 'За последний месяц', 'Уровень 2 · Душа'));
+  S[4].q.forEach((t, j) => add('s4_' + j, t.replace('*', ''), F, 'За последний месяц', 'Уровень 2 · Душа'));
+  PHQ.forEach((t, j) => add('h' + j, t, PH, 'За последние 2 недели как часто беспокоило', 'Уровень 2 · Душа'));
+  add('pe', 'Было ли в вашей жизни очень страшное или травмирующее событие (авария, тяжёлая утрата и подобное), которое до сих пор отзывается внутри?', YN, 'Можно пропустить', 'Уровень 2 · Душа');
+  PT.forEach((t, j) => add('p' + j, t, YN, 'За последний месяц, в связи с этим событием', 'Уровень 2 · Душа', { p: 1 }));
+
+  S[1].q.forEach((t, j) => add('s1_' + j, t.replace('*', ''), F, 'За последний месяц', 'Уровень 3 · Тело'));
+  CBI.forEach((t, j) => add('c' + j, t, CB, 'Общая физическая и эмоциональная усталость', 'Уровень 3 · Тело'));
+}
+
+function start() {
+  st = { a: {}, i: 0, m: document.getElementById('m').checked };
+  build();
+  ask();
+}
+
+function resume() {
+  st = load(KEY);
+  build();
+  if (st.i >= Q.length) st.i = 0;
+  ask();
+}
+
+const skip = q => q.p && st.a.pe !== 1;
+
+function back() {
+  do st.i--; while (st.i > 0 && skip(Q[st.i]));
+  ask();
+}
+
+function ask() {
+  while (st.i < Q.length && skip(Q[st.i])) st.i++;
+  if (st.i >= Q.length) return result();
+  const q = Q[st.i];
+  const v = st.a[q.id];
+  const pct = Math.round((st.i / Q.length) * 100);
+
+  show(`
+    <div class="box">
+      <div class="prog-wrap"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <span class="lvl-tag">${q.lvl}</span>
+      <div><small>${st.i + 1} из ${Q.length} · ${q.h}</small></div>
+      <h2>${q.t}</h2>
+      ${q.o.map((t, n) => `<button aria-pressed="${v === n}" onclick="pick(${n})">${t}</button>`).join('')}
+      <div class="row-btns">
+        ${st.i ? btn('← Назад', 'back()') : ''}
+        ${btn('Пропустить', 'pick(null)', 'ghost')}
+      </div>
+    </div>
+  `);
+}
+
+function pick(n) {
+  const q = Q[st.i];
+  st.a[q.id] = n;
+  st.i++;
+  save(KEY, st);
+  ask();
+}
+
+const zone = x => x <= 25 ? 0 : x <= 45 ? 1 : x <= 65 ? 2 : 3;
+const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+const vals = (p, n) => [...Array(n).keys()].map(j => st.a[p + j]).filter(x => x != null);
+
+function idx(p, q) {
+  const v = [];
+  q.forEach((t, j) => {
+    const x = st.a[p + j];
+    if (x != null) v.push(t[0] === '*' ? 6 - x : x);
+  });
+  return v.length < q.length - 2 ? null : Math.round((avg(v) / 6) * 100);
+}
+
+function rings(P) {
+  return `<svg class="rings" viewBox="0 0 200 200" role="img" aria-label="Дух, душа, тело">` +
+    P.map((p, n) => {
+      const r = [36, 62, 88][n], c = 2 * Math.PI * r;
+      return `<circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--line)" stroke-width="18"/>
+              <circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--z${zone(p[1])})" stroke-width="18" stroke-linecap="round"
+                stroke-dasharray="${c * Math.max(p[1], 2) / 100} ${c}" transform="rotate(-90 100 100)"/>
+              <text x="100" y="${104 - r}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">${p[0]} ${p[1]}</text>`;
+    }).join('') +
+    `</svg>`;
+}
+
+function pickBibleGuide(cat) {
+  const pool = BIBLE_GUIDE[cat] || BIBLE_GUIDE.ok;
+  let seen = load(SEEN_KEY) || {};
+  let used = seen[cat] || [];
+  let avail = pool.map((_, i) => i).filter(i => !used.includes(i));
+  if (!avail.length) {
+    used = [];
+    avail = pool.map((_, i) => i);
+  }
+  const chosenIdx = avail[Math.floor(Math.random() * avail.length)];
+  used.push(chosenIdx);
+  seen[cat] = used;
+  save(SEEN_KEY, seen);
+  return pool[chosenIdx];
+}
+
+function revealDetails() {
+  const el = document.getElementById('details');
+  const b = document.getElementById('revealBtn');
+  if (el) {
+    el.className = 'reveal-step';
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (b) b.style.display = 'none';
+}
+
+const card = (h, t, c = '') => `<div class="box ${c}"><h3>${h}</h3>${t}</div>`;
+
+function result() {
+  const r = S.map((s, k) => idx('s' + k + '_', s.q));
+  if (r.includes(null)) {
+    return show(card('Не хватает ответов', '<p>В одной из шкал пропущено больше двух вопросов, поэтому итог был бы неточным.</p>' + btn('Пройти заново', 'home()', 'go')));
+  }
+
+  const c = vals('c', 6);
+  const cbi = c.length >= 4 ? Math.round(avg(c) * 25) : null;
+  const h = vals('h', 4);
+  const dep = (st.a.h0 || 0) + (st.a.h1 || 0);
+  const anx = (st.a.h2 || 0) + (st.a.h3 || 0);
+  const pt = vals('p', 5).filter(x => x).length;
+  const mean = Math.round(avg(r));
+  const z = Math.max(zone(mean), zone(Math.max(...r)) - 1, cbi >= 75 ? 2 : cbi >= 50 ? 1 : 0);
+
+  const hist = load(KEY + 'h') || [];
+  const prev = st.saved ? hist[hist.length - 2] : hist[hist.length - 1];
+  const date = new Date().toLocaleDateString('ru-RU');
+  if (!st.saved) {
+    hist.push({ date, r });
+    save(KEY + 'h', hist.slice(-12));
+    st.saved = 1;
+    save(KEY, st);
+  }
+
+  const P = [
+    ['Дух', Math.round((r[0] + r[2]) / 2)],
+    ['Душа', Math.round((r[3] + r[4]) / 2)],
+    ['Тело', r[1]]
+  ];
+  const order = [0, 1, 2, 3, 4].sort((a, b) => r[b] - r[a]);
+  const mv = st.m ? vals('m', 10) : [];
+  const mi = mv.length >= 8 ? Math.round((avg(mv) / 6) * 100) : null;
+
+  const catMap = ['spirit', 'body', 'moral', 'mind', 'emotion'];
+  const topCat = mean <= 25 && Math.max(...r) <= 30 ? 'ok' : catMap[order[0]];
+  const guide = pickBibleGuide(topCat);
+
+  lead = `Тест «Во всей целости», ${date}. Общая зона: ${Z[z][0]}.`;
+  sum = [
+    lead,
+    `Уровень 1 (Дух): ${P[0][1]} из 100 (Духовная: ${r[0]}, Моральная: ${r[2]})`,
+    `Уровень 2 (Душа): ${P[1][1]} из 100 (Умственная: ${r[3]}, Эмоциональная: ${r[4]})`,
+    `Уровень 3 (Тело): ${P[2][1]} из 100 (Физическая: ${r[1]})`,
+    cbi != null ? `Индекс усталости CBI: ${cbi} из 100` : '',
+    h.length ? `PHQ-2: ${dep} из 6, GAD-2: ${anx} из 6` : ''
+  ].filter(Boolean).join('\n');
+
+  show(`
+    <div class="box hero-box">
+      <span class="badge">Слово поддержки для вас</span>
+      <div class="verse-box">
+        ${guide.verse}
+        <cite>${guide.ref}</cite>
+      </div>
+      <h3>Библейский пример: ${guide.hero}</h3>
+      <p>${guide.story}</p>
+      <div class="divider"></div>
+      <p><b>Как он справился с Божьей помощью:</b> ${guide.how}</p>
+      <div class="verse-box">
+        ${guide.howVerse}
+        <cite>${guide.howRef}</cite>
+      </div>
+      <button id="revealBtn" class="go" onclick="revealDetails()">Перейти к подробным результатам →</button>
+    </div>
+
+    <div id="details" class="hidden-step">
+      <div class="box">
+        <span class="lvl-tag">Общий итог диагностики</span>
+        <h1 style="color:var(--z${z})">${Z[z][0]}</h1>
+        <p>${Z[z][1]}</p>
+        ${rings(P)}
+        <p><small>В центре — дух (духовная и моральная шкалы), затем душа (ум и эмоции), снаружи — тело. 0 — нет признаков перегруза, 100 — максимум.</small></p>
+      </div>
+
+      <div class="box">
+        <h3>Разбор по 3 уровням и 5 шкалам</h3>
+        ${order.map(k => `
+          <b>${S[k].s}</b> <small>(${S[k].lvl}) — ${r[k]} из 100 · ${Z[zone(r[k])][0]}${prev ? `, было ${prev.r[k]} (${prev.date})` : ''}</small>
+          <div class="bar"><i style="width:${r[k]}%;background:var(--z${zone(r[k])})"></i></div>
+        `).join('')}
+        <small>Средний индекс: ${mean} из 100.</small>
+      </div>
+
+      ${cbi != null ? card(`Телесная усталость (CBI): ${cbi} из 100`, `<p>${cbi >= 75 ? 'Высокий уровень физического и эмоционального истощения — телу необходим приоритетный отдых и проверка здоровья.' : cbi >= 50 ? 'Умеренный уровень усталости — стоит пересмотреть ритм сна и восстановления.' : 'Уровень усталости ниже порога 50.'}</p>`) : ''}
+
+      ${dep >= 3 || anx >= 3 ? card('Поддержка для души', `<p>${dep >= 3 ? 'Заметны признаки подавленности и потери интереса. ' : ''}${anx >= 3 ? 'Заметны признаки повышенного тревожного напряжения.' : ''} Не оставайтесь с этим в одиночку — обсудите состояние с душепопечителем и, при необходимости, со специалистом.</p>`) : ''}
+
+      ${pt >= 3 ? card('Следы пережитого стресса', `<p>Пережитое тяжёлое событие продолжает влиять на внутреннее состояние. Бережная поддержка душепопечителя или психолога поможет пройти этот этап без перегруза.</p>`) : ''}
+
+      ${mi != null ? card(`Нагрузка служения: ${mi} из 100`, `<p>${mi > 45 ? 'Текущие условия служения забирают слишком много ресурса. Обсудите с руководством границы, делегирование и день покоя (Исх. 20:9–11).' : 'Границы служения в основном держатся. Берегите еженедельный день покоя (Исх. 20:9–11).'}</p>`) : ''}
+
+      <h2>План восстановления</h2>
+      ${order.filter((k, n) => n < 2 || zone(r[k]) > 0).map(k => card(`${S[k].s} · ${S[k].lvl}`, `<p><b>Слово:</b> ${S[k].b}</p><p><b>Шаги:</b> ${S[k].p}</p>`)).join('')}
+
+      ${card('Цикл восстановления на 30 дней', `<p>1. Заметить, что происходит с телом, мыслями и сердцем.<br>2. Назвать свою реальную нужду.<br>3. Выбрать один посильный шаг.<br>4. Сделать его с Божьей помощью и поддержкой близких.<br>5. Заметить изменения.<br>6. Отдохнуть и пройти диагностику снова.</p>`)}
+
+      ${btn('Скопировать результат для душепопечителя', 'copy(sum)', 'go')}
+      ${btn('Скопировать общую зону для руководства', 'copy(lead)')}
+      ${btn('Сохранить в PDF или распечатать', 'print()')}
+      ${btn('Пройти тест заново', 'home()', 'ghost')}
+    </div>
+  `);
+}
+
+function copy(t) {
+  const f = () => prompt('Скопируйте текст:', t);
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(t).then(() => alert('Скопировано'), f);
+  } else f();
+}
+
+home();
+</script>
+</body>
+</html>
